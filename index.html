@@ -740,39 +740,52 @@ am: {
                 `).join('');
             };
 
-            const generatePackages = () => {
-                return product.packages.map((pkg, idx) => `
-                    <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start mb-4">
-                                <div>
-                                    <h4 class="text-lg md:text-xl font-bold text-white mb-1">${pkg.name}</h4>
-                                    <div class="h-1 w-12 bg-blue-500 rounded-full"></div>
-                                </div>
-                                ${idx === 0 ? `
-                                    <span class="bg-yellow-500/20 text-yellow-400 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold border border-yellow-500/50 uppercase tracking-wider">
-                                        BEST SELLER
-                                    </span>
-                                ` : ''}
-                            </div>
-                            <ul class="space-y-3 mb-6">
-                                ${generateFeatures(pkg.features)}
-                            </ul>
-                        </div>
-                        <div class="pt-4 border-t border-gray-700">
-                            <div class="flex justify-between items-center mb-4">
-                                <div class="flex flex-col items-start">
-                                    <span class="text-lg md:text-xl font-bold text-white">${pkg.price}</span>
-                                    <span class="text-[10px] md:text-xs text-gray-400">/ ${pkg.subPrice}</span>
-                                </div>
-                            </div>
-                            <button onclick="handleWhatsApp('${pkg.msg}')" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all transform active:scale-95 shadow-lg shadow-green-900/50 text-sm md:text-base">
-                                <span>Pesan via WhatsApp</span>
-                            </button>
-                        </div>
+const generatePackages = () => {
+    return product.packages.map((pkg, idx) => `
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between">
+            <div>
+                <div class="flex flex-col items-start mb-4 gap-2">
+                    <div>
+                        <h4 class="text-lg md:text-xl font-bold text-white leading-snug">
+                            ${pkg.name}
+                        </h4>
+
+                        ${pkg.subtitle ? `
+                            <span class="block text-xs md:text-sm font-medium text-gray-400 mt-1">
+                                ${pkg.subtitle}
+                            </span>
+                        ` : ''}
                     </div>
-                `).join('');
-            };
+
+                    ${idx === 0 ? `
+                        <span class="bg-yellow-500/20 text-yellow-400 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold border border-yellow-500/50 uppercase tracking-wider">
+                            BEST SELLER
+                        </span>
+                    ` : ''}
+
+                    <div class="h-1 w-12 bg-blue-500 rounded-full"></div>
+                </div>
+
+                <ul class="space-y-3 mb-6">
+                    ${generateFeatures(pkg.features)}
+                </ul>
+            </div>
+
+            <div class="pt-4 border-t border-gray-700">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex flex-col items-start">
+                        <span class="text-lg md:text-xl font-bold text-white">${pkg.price}</span>
+                        <span class="text-[10px] md:text-xs text-gray-400">/ ${pkg.subPrice}</span>
+                    </div>
+                </div>
+
+                <button onclick="handleWhatsApp('${pkg.msg}')" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all transform active:scale-95 shadow-lg shadow-green-900/50 text-sm md:text-base">
+                    <span>Pesan via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    `).join('');
+};
 
             app.innerHTML = `
                 <div class="slide-up">
