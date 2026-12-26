@@ -744,8 +744,8 @@ const generatePackages = () => {
     return product.packages.map((pkg, idx) => `
         <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between">
             <div>
-                <div class="flex flex-col items-start mb-4 gap-2">
-                    <div>
+                <div class="flex justify-between items-start mb-4 gap-2">
+                    <div class="min-w-0">
                         <h4 class="text-lg md:text-xl font-bold text-white leading-snug">
                             ${pkg.name}
                         </h4>
@@ -755,15 +755,15 @@ const generatePackages = () => {
                                 ${pkg.subtitle}
                             </span>
                         ` : ''}
+
+                        <div class="h-1 w-12 bg-blue-500 rounded-full mt-3"></div>
                     </div>
 
                     ${idx === 0 ? `
-                        <span class="bg-yellow-500/20 text-yellow-400 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold border border-yellow-500/50 uppercase tracking-wider">
+                        <span class="shrink-0 bg-yellow-500/20 text-yellow-400 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold border border-yellow-500/50 uppercase tracking-wider">
                             BEST SELLER
                         </span>
                     ` : ''}
-
-                    <div class="h-1 w-12 bg-blue-500 rounded-full"></div>
                 </div>
 
                 <ul class="space-y-3 mb-6">
