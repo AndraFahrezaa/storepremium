@@ -317,16 +317,16 @@ am: {
                 desc: 'Dengarkan musik tanpa iklan, skip bebas, dan kualitas audio tinggi.',
                 packages: [
                     {
-                        name: '1 Bulan Premium',
-                        price: 'IDR 15.000',
-                        subPrice: 'MYR 3,64',
+                        name: '14 Hari Premium',
+                        price: 'IDR 7.000',
+                        subPrice: 'MYR 1,58',
                         features: [
                             'No Ads',
                             'Unlimited Skip',
                             'High Quality Audio',
                             'Free Garansi'
                         ],
-                        msg: 'Min mau beli Spotify Premium 1 bulan'
+                        msg: 'Min mau beli Spotify Premium 14 Hari'
                     }
                 ]
             },
@@ -335,7 +335,7 @@ am: {
     category: 'video',
     title: 'Wink Premium',
     subtitle: 'AI Video & Photo Enhancer',
-    color: 'from-pink-500 to-rose-700',
+    color: 'from-gray-500 to-gray-800',
     icon: 'WK',
     image: 'wink.png',
     desc: 'Unlock fitur AI premium untuk edit foto & video.',
@@ -370,6 +370,7 @@ am: {
 },
             vidio: {
                 id: 'vidio',
+                soldOut: true,
                 category: 'streaming',
                 title: 'Vidio Premium',
                 subtitle: 'Vidio Tools & Access',
@@ -452,8 +453,92 @@ am: {
                     }
                 ]
             },
+                        winkit: {
+                id: 'winkit',
+                category: 'video',
+                title: 'Winkit Premium',
+                subtitle: 'AI Photo & Video Editor',
+                color: 'from-green-500 to-purple-700',
+                icon: 'WK',
+                image: 'winkit.png',
+                desc: 'Akses fitur premium Winkit untuk Android.',
+                packages: [
+                    {
+                        name: 'Android 3 Hari',
+                        price: 'IDR 3.000',
+                        subPrice: 'MYR 0,68',
+                        features: [
+                            'Android Version',
+                            'Premium Access',
+                            'Durasi 3 Hari'
+                        ],
+                        msg: 'Min mau beli Winkit Android 3 Hari'
+                    }
+                ]
+            },
+
+            meitu: {
+                id: 'meitu',
+                category: 'video',
+                title: 'Meitu Premium',
+                subtitle: 'Photo & Beauty Editor',
+                color: 'from-red-500 to-pink-600',
+                icon: 'ME',
+                image: 'meitu.png',
+                desc: 'Akses fitur premium Meitu.',
+                packages: [
+                    {
+                        name: 'Android 1 Minggu',
+                        price: 'IDR 4.000',
+                        subPrice: 'MYR 0,90',
+                        features: [
+                            'Android Version',
+                            'Premium Access',
+                            'Durasi 1 Minggu'
+                        ],
+                        msg: 'Min mau beli Meitu Android 1 Minggu'
+                    },
+                    {
+                        name: 'iOS 1 Minggu',
+                        price: 'IDR 6.000',
+                        subPrice: 'MYR 1,35',
+                        features: [
+                            'iOS Version',
+                            'Premium Access',
+                            'Durasi 1 Minggu'
+                        ],
+                        msg: 'Min mau beli Meitu iOS 1 Minggu'
+                    }
+                ]
+            },
+
+            remini: {
+                id: 'remini',
+                category: 'video',
+                title: 'Remini Premium',
+                subtitle: 'AI Photo Enhancer',
+                color: 'from-red-600 to-[#4A001F]',
+                icon: 'RE',
+                image: 'remini.png',
+                desc: 'Tingkatkan kualitas foto dengan fitur premium Remini.',
+                packages: [
+                    {
+                        name: 'Android 1 Minggu',
+                        price: 'IDR 3.500',
+                        subPrice: 'MYR 0,79',
+                        features: [
+                            'Android Version',
+                            'AI Photo Enhancement',
+                            'Premium Access',
+                            'Durasi 1 Minggu'
+                        ],
+                        msg: 'Min mau beli Remini Android 1 Minggu'
+                    }
+                ]
+            },
             netflix: {
                 id: 'netflix',
+                soldOut: true,
                 category: 'streaming',
                 title: 'Netflix Premium',
                 subtitle: 'Streaming Tanpa Batas',
@@ -629,97 +714,115 @@ am: {
             window.scrollTo(0, 0);
         }
 
-        function renderProductsGrid() {
-            const grid = document.getElementById('products-grid');
-            if (!grid) return;
+  
+function renderProductsGrid() {
+    const grid = document.getElementById('products-grid');
+    if (!grid) return;
 
-            let outputHTML = '';
-            let foundProducts = 0;
+    let outputHTML = '';
+    let foundProducts = 0;
 
-            for (const key in products) {
-                const product = products[key];
+    for (const key in products) {
+        const product = products[key];
+        const isSoldOut = product.soldOut === true;
 
-                // Memfilter berdasarkan Kategori yang sedang dipilih
-                if (currentCategory !== 'all' && product.category !== currentCategory) {
-                    continue;
-                }
-
-                // Memfilter berdasarkan Kata Kunci Pencarian
-                if (searchQuery) {
-                    const titleMatch = product.title.toLowerCase().includes(searchQuery);
-                    const descMatch = product.desc.toLowerCase().includes(searchQuery);
-                    const subtitleMatch = product.subtitle.toLowerCase().includes(searchQuery);
-                    if (!titleMatch && !descMatch && !subtitleMatch) {
-                        continue;
-                    }
-                }
-
-                foundProducts++;
-
-                // Pengaturan warna hover spesifik sesuai dengan tema produk asli
-                let hoverColor = '';
-                let buttonColor = '';
-
-                if (key === 'am') { hoverColor = 'hover:border-emerald-500'; buttonColor = 'group-hover:bg-emerald-600'; }
-                else if (key === 'capcut') { hoverColor = 'hover:border-gray-400'; buttonColor = 'group-hover:bg-gray-600'; }
-                else if (key === 'youtube') { hoverColor = 'hover:border-red-500'; buttonColor = 'group-hover:bg-red-600'; }
-                else if (key === 'spotify') { hoverColor = 'hover:border-green-500'; buttonColor = 'group-hover:bg-green-600'; }
-                else if (key === 'wink') { hoverColor = 'hover:border-pink-500'; buttonColor = 'group-hover:bg-pink-600'; }
-                else if (key === 'vidio') { hoverColor = 'hover:border-blue-500'; buttonColor = 'group-hover:bg-blue-600'; }
-                else if (key === 'canva') { hoverColor = 'hover:border-purple-500'; buttonColor = 'group-hover:bg-purple-600'; }
-                else if (key === 'netflix') { hoverColor = 'hover:border-red-600'; buttonColor = 'group-hover:bg-red-600'; }
-
-                // Memecah Judul Produk Menjadi 3 Baris Sesuai Request User
-                let brandName = product.title;
-                let tierType = '';
-                
-                if (product.title.endsWith(' Premium')) {
-                    brandName = product.title.slice(0, -8);
-                    tierType = 'Premium';
-                } else if (product.title.endsWith(' Pro')) {
-                    brandName = product.title.slice(0, -4);
-                    tierType = 'Pro';
-                }
-
-                outputHTML += `
-                    <div onclick="renderDetail('${key}')" class="group cursor-pointer bg-gray-800 rounded-2xl p-4 border border-gray-700 ${hoverColor} transition-all hover:-translate-y-1 shadow-xl relative overflow-hidden flex flex-col justify-between">
-                        <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
-                        <div>
-                            <!-- Bagian Foto Produk Asli -->
-                            <div class="h-28 md:h-32 rounded-xl mb-4 overflow-hidden bg-gray-900/50">
-                                <img src="${product.image}" class="w-full h-full object-cover" alt="${product.title}">
-                            </div>
-                            <!-- Baris 1: Brand Aplikasi -->
-                            <h3 class="text-center font-black text-sm md:text-base text-gray-100 group-hover:text-blue-400 transition-colors truncate">
-                                ${brandName}
-                            </h3>
-                            <!-- Baris 2: Tier Paket Premium / Pro -->
-                            <span class="text-center block text-xs font-semibold text-purple-400 tracking-wide mt-0.5">
-                                ${tierType}
-                            </span>
-                            <!-- Baris 3: Subtitle / Deskripsi Utama -->
-                            <p class="text-center text-[10px] md:text-xs text-gray-400 mt-1 mb-3 truncate px-1">
-                                ${product.subtitle}
-                            </p>
-                        </div>
-                        <!-- Tombol Aksi Selalu Sejajar di Bawah Card -->
-                        <button class="w-full bg-gray-700 ${buttonColor} py-2 rounded-lg text-xs md:text-sm transition-colors font-medium">
-                            Lihat Paket
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (foundProducts === 0) {
-                outputHTML = `
-                    <div class="col-span-2 py-12 text-center text-gray-500">
-                        <p class="text-sm">Produk premium tidak ditemukan.</p>
-                    </div>
-                `;
-            }
-
-            grid.innerHTML = outputHTML;
+        if (currentCategory !== 'all' && product.category !== currentCategory) {
+            continue;
         }
+
+        if (searchQuery) {
+            const titleMatch = product.title.toLowerCase().includes(searchQuery);
+            const descMatch = product.desc.toLowerCase().includes(searchQuery);
+            const subtitleMatch = product.subtitle.toLowerCase().includes(searchQuery);
+
+            if (!titleMatch && !descMatch && !subtitleMatch) continue;
+        }
+
+        foundProducts++;
+
+        let hoverColor = '';
+        let buttonColor = '';
+
+        if (key === 'am') { hoverColor = 'hover:border-emerald-500'; buttonColor = 'group-hover:bg-emerald-600'; }
+        else if (key === 'capcut') { hoverColor = 'hover:border-gray-400'; buttonColor = 'group-hover:bg-gray-600'; }
+        else if (key === 'youtube') { hoverColor = 'hover:border-red-500'; buttonColor = 'group-hover:bg-red-600'; }
+        else if (key === 'spotify') { hoverColor = 'hover:border-green-500'; buttonColor = 'group-hover:bg-green-600'; }
+        else if (key === 'wink') { hoverColor = 'hover:border-gray-400'; buttonColor = 'group-hover:bg-gray-600'; }
+        else if (key === 'winkit') { hoverColor = 'hover:border-green-500'; buttonColor = 'group-hover:bg-green-600'; }
+        else if (key === 'meitu') { hoverColor = 'hover:border-pink-500'; buttonColor = 'group-hover:bg-pink-600'; }
+        else if (key === 'remini') { hoverColor = 'hover:border-rose-900'; buttonColor = 'group-hover:bg-rose-900'; }
+        else if (key === 'vidio') { hoverColor = 'hover:border-blue-500'; buttonColor = 'group-hover:bg-blue-600'; }
+        else if (key === 'canva') { hoverColor = 'hover:border-purple-500'; buttonColor = 'group-hover:bg-purple-600'; }
+        else if (key === 'netflix') { hoverColor = 'hover:border-red-600'; buttonColor = 'group-hover:bg-red-600'; }
+
+        let brandName = product.title;
+        let tierType = '';
+
+        if (product.title.endsWith(' Premium')) {
+            brandName = product.title.slice(0, -8);
+            tierType = 'Premium';
+        } else if (product.title.endsWith(' Pro')) {
+            brandName = product.title.slice(0, -4);
+            tierType = 'Pro';
+        }
+
+        outputHTML += `
+            <div
+                ${isSoldOut ? '' : `onclick="renderDetail('${key}')"`} 
+                class="group ${isSoldOut ? 'cursor-not-allowed opacity-60 grayscale' : `cursor-pointer ${hoverColor} hover:-translate-y-1`} bg-gray-800 rounded-2xl p-4 border border-gray-700 transition-all shadow-xl relative overflow-hidden flex flex-col justify-between"
+            >
+                ${isSoldOut ? `
+                    <div class="absolute top-3 right-3 z-20 bg-gray-600 text-gray-200 text-[9px] md:text-xs font-black tracking-wider px-2.5 py-1 rounded-full border border-gray-500">
+                        SOLD OUT
+                    </div>
+                ` : `
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+                `}
+
+                <div>
+                    <div class="h-28 md:h-32 rounded-xl mb-4 overflow-hidden bg-gray-900/50 relative">
+                        <img src="${product.image}" class="w-full h-full object-cover" alt="${product.title}">
+                        ${isSoldOut ? `
+                            <div class="absolute inset-0 bg-gray-900/50 flex items-center justify-center">
+                                <span class="text-white font-black text-lg tracking-widest">SOLD OUT</span>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <h3 class="text-center font-black text-sm md:text-base text-gray-100 ${isSoldOut ? '' : 'group-hover:text-blue-400'} transition-colors truncate">
+                        ${brandName}
+                    </h3>
+
+                    <span class="text-center block text-xs font-semibold ${isSoldOut ? 'text-gray-500' : 'text-purple-400'} tracking-wide mt-0.5">
+                        ${tierType}
+                    </span>
+
+                    <p class="text-center text-[10px] md:text-xs text-gray-400 mt-1 mb-3 truncate px-1">
+                        ${product.subtitle}
+                    </p>
+                </div>
+
+                <button
+                    ${isSoldOut ? 'disabled' : ''}
+                    class="w-full ${isSoldOut ? 'bg-gray-700 text-gray-400 cursor-not-allowed' : `bg-gray-700 ${buttonColor}`} py-2 rounded-lg text-xs md:text-sm transition-colors font-medium"
+                >
+                    ${isSoldOut ? 'Stok Habis' : 'Lihat Paket'}
+                </button>
+            </div>
+        `;
+    }
+
+    if (foundProducts === 0) {
+        outputHTML = `
+            <div class="col-span-2 py-12 text-center text-gray-500">
+                <p class="text-sm">Produk premium tidak ditemukan.</p>
+            </div>
+        `;
+    }
+
+    grid.innerHTML = outputHTML;
+}
+
 
         function renderDetail(productId) {
             // Sembunyikan FAQ saat masuk ke halaman detail
