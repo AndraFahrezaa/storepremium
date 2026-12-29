@@ -252,29 +252,32 @@ am: {
                 packages: [
                     {
                         name: '1 Bulan PRIVATE',
-                        price: 'IDR 28.000',
-                        subPrice: 'MYR 6,37',
+                        price: 'IDR 17.000',
+                        subPrice: 'MYR 3,83',
                         features: ['Akun Private', 'Fitur Pro Unlocked', 'Cloud Storage Aktif', 'Tanpa Iklan'],
                         msg: 'Min mau beli CapCut Pro PRIVATE 1 bulan'
                     },
                     {
                         name: '1 Bulan SHARING',
-                        price: 'IDR 16.000',
-                        subPrice: 'MYR 3,64',
+                        price: 'IDR -',
+                        subPrice: 'MYR -',
+                        soldOut: true,
                         features: ['Akun Sharing', 'Fitur Pro Unlocked', 'Harga Ekonomis', 'Tanpa Iklan'],
                         msg: 'Min mau beli CapCut Pro SHARING 1 bulan'
                     },
                     {
                         name: '1 Minggu PRIVATE',
-                        price: 'IDR 9.000',
-                        subPrice: 'MYR 2,05',
+                        price: 'IDR -',
+                        subPrice: 'MYR -',
+                        soldOut: true,
                         features: ['Akun Private', 'Fitur Pro Unlocked', 'Cloud Storage Aktif', 'Tanpa Iklan'],
                         msg: 'Min mau beli CapCut Pro PRIVATE 1 minggu'
                     },
                     {
                         name: '1 Minggu SHARING',
-                        price: 'IDR 6.000',
-                        subPrice: 'MYR 1,36',
+                        price: 'IDR -',
+                        subPrice: 'MYR -',
+                        soldOut: true,
                         features: ['Akun Sharing', 'Fitur Pro Unlocked', 'Harga Ekonomis', 'Tanpa Iklan'],
                         msg: 'Min mau beli CapCut Pro SHARING 1 minggu'
                     }
@@ -317,16 +320,16 @@ am: {
                 desc: 'Dengarkan musik tanpa iklan, skip bebas, dan kualitas audio tinggi.',
                 packages: [
                     {
-                        name: '14 Hari Premium',
-                        price: 'IDR 7.000',
-                        subPrice: 'MYR 1,58',
+                        name: 'Famplan 1 Bulan',
+                        price: 'IDR 15.000',
+                        subPrice: 'MYR 3,38',
                         features: [
                             'No Ads',
                             'Unlimited Skip',
                             'High Quality Audio',
                             'Free Garansi'
                         ],
-                        msg: 'Min mau beli Spotify Premium 14 Hari'
+                        msg: 'Min mau beli Spotify Famplan 1 Bulan'
                     }
                 ]
             },
@@ -405,6 +408,29 @@ am: {
                     }
                 ]
             },
+            primevideo: {
+    id: 'primevideo',
+    category: 'streaming',
+    title: 'Prime Video Premium',
+    subtitle: 'Streaming Film & Series',
+    color: 'from-blue-500 to-blue-700',
+    icon: 'PV',
+    image: 'primevideo.png',
+    desc: 'Nikmati berbagai film, series, dan tayangan premium Prime Video.',
+    packages: [
+        {
+            name: 'Private 1 Bulan',
+            price: 'IDR 12.000',
+            subPrice: 'MYR 2.70',
+            features: [
+                'Premium Access',
+                'Private Account',
+                'Garansi',
+            ],
+            msg: 'Min mau beli Prime Video Premium Private 1 Bulan'
+        }
+    ]
+},
             canva: {
                 id: 'canva',
                 category: 'design',
@@ -722,8 +748,10 @@ function renderProductsGrid() {
     let outputHTML = '';
     let foundProducts = 0;
 
-    for (const key in products) {
-        const product = products[key];
+    const sortedProducts = Object.entries(products)
+    .sort((a, b) => a[1].title.localeCompare(b[1].title, 'id'));
+
+    for (const [key, product] of sortedProducts) {
         const isSoldOut = product.soldOut === true;
 
         if (currentCategory !== 'all' && product.category !== currentCategory) {
@@ -843,17 +871,26 @@ function renderProductsGrid() {
                 `).join('');
             };
 
+
 const generatePackages = () => {
-    return product.packages.map((pkg, idx) => `
-        <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between">
+    return product.packages.map((pkg, idx) => {
+        const isSoldOut = pkg.soldOut === true;
+
+        return `
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 ${isSoldOut ? 'opacity-60 grayscale' : 'hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/10'} transition-all duration-300 flex flex-col justify-between">
+
             <div>
                 <div class="mb-4">
-                    <div class="flex flex-nowrap justify-between items-center gap-2">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
                         <h4 class="text-lg md:text-xl font-bold text-white leading-snug">
                             ${pkg.name}
                         </h4>
 
-                        ${idx === 0 ? `
+                        ${isSoldOut ? `
+                            <span class="shrink-0 whitespace-nowrap bg-gray-600/30 text-gray-400 text-[9px] md:text-xs px-2 py-1 rounded-full font-bold border border-gray-500/50 uppercase tracking-wider">
+                                SOLD OUT
+                            </span>
+                        ` : idx === 0 ? `
                             <span class="shrink-0 whitespace-nowrap bg-yellow-500/20 text-yellow-400 text-[9px] md:text-xs px-2 py-1 rounded-full font-bold border border-yellow-500/50 uppercase tracking-wider">
                                 BEST SELLER
                             </span>
@@ -866,7 +903,7 @@ const generatePackages = () => {
                         </span>
                     ` : ''}
 
-                    <div class="h-1 w-12 bg-blue-500 rounded-full mt-3"></div>
+                    <div class="h-1 w-12 ${isSoldOut ? 'bg-gray-600' : 'bg-blue-500'} rounded-full mt-3"></div>
                 </div>
 
                 <ul class="space-y-3 mb-6">
@@ -882,12 +919,16 @@ const generatePackages = () => {
                     </div>
                 </div>
 
-                <button onclick="handleWhatsApp('${pkg.msg}')" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all transform active:scale-95 shadow-lg shadow-green-900/50 text-sm md:text-base">
-                    <span>Pesan via WhatsApp</span>
+                <button
+                    ${isSoldOut ? 'disabled' : `onclick="handleWhatsApp('${pkg.msg.replace(/'/g, "\\'")}')"`}
+                    class="w-full ${isSoldOut ? 'bg-gray-700 text-gray-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-500 text-white shadow-lg shadow-green-900/50 active:scale-95'} font-bold py-3 px-4 rounded-xl flex items-center justify-center transition-all text-sm md:text-base"
+                >
+                    <span>${isSoldOut ? 'Stok Habis' : 'Pesan via WhatsApp'}</span>
                 </button>
             </div>
         </div>
-    `).join('');
+        `;
+    }).join('');
 };
 
             app.innerHTML = `
